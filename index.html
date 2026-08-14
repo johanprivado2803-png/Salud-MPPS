@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salud MPPS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="white">
+  <header class="header">
+    <div class="header-inner">
+      <button id="menuBtn" class="menu-btn" type="button" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="logo" aria-hidden="true">✚</div>
+      <h1 class="title" data-i18n="brand">Ministerio del Poder Popular para la Salud</h1>
+    </div>
+  </header>
+
+  <div id="overlay" class="overlay hidden"></div>
+  <aside id="sidebar" class="sidebar" aria-label="Menú lateral">
+    <div class="sidebar-head">
+      <span data-i18n="sidebar.title">Menú</span>
+      <button id="closeMenuBtn" class="close-btn" type="button" aria-label="Cerrar menú">✕</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <section class="side-section" id="adminSection">
+        <h2 class="side-label" data-i18n="sidebar.admin">Administrador</h2>
+        <button class="side-item" type="button" data-action="ver" data-i18n="sidebar.admin_ver">Ver perfiles</button>
+        <button class="side-item" type="button" data-action="crear" data-i18n="sidebar.admin_crear">Crear nuevo perfil</button>
+        <button class="side-item" type="button" data-action="ban" data-i18n="sidebar.admin_ban">Banear un correo</button>
+        <button class="side-item" type="button" data-action="eliminar" data-i18n="sidebar.admin_eliminar">Eliminar perfil</button>
+      </section>
+
+      <section class="side-section">
+        <h2 class="side-label" data-i18n="sidebar.config">Configuración</h2>
+        <p class="side-hint" data-i18n="sidebar.config_idioma">Idioma</p>
+        <div class="seg-group">
+          <button class="seg-btn" type="button" data-lang="es">Español</button>
+          <button class="seg-btn" type="button" data-lang="en">English</button>
+          <button class="seg-btn" type="button" data-lang="pt">Português</button>
+        </div>
+      </section>
+
+      <section class="side-section">
+        <h2 class="side-label" data-i18n="sidebar.apr">Apariencia</h2>
+        <p class="side-hint" data-i18n="sidebar.apr_tema">Color</p>
+        <div class="seg-group themes">
+          <button class="seg-btn" type="button" data-theme="white" data-i18n="sidebar.tema_blanco">Blanco</button>
+          <button class="seg-btn" type="button" data-theme="black" data-i18n="sidebar.tema_negro">Negro</button>
+          <button class="seg-btn" type="button" data-theme="dynamic" data-i18n="sidebar.tema_dinamico">Dinámico</button>
+        </div>
+      </section>
+    </nav>
+  </aside>
+
+  <main class="container">
+
+    <section id="authPanel" class="auth-panel panel">
+      <div class="auth-tabs">
+        <button id="tabRegister" class="tab active" type="button" data-i18n="reg">Crear cuenta</button>
+        <button id="tabLogin" class="tab" type="button" data-i18n="login">Iniciar sesión</button>
+      </div>
+
+      <form id="registerForm" novalidate>
+        <div id="regStep1" class="auth-form">
+          <h2 class="step-title" data-i18n="step1_title">Datos personales</h2>
+          <p class="hint" data-i18n="step1_hint">Completa tus datos. Después podrás crear tu contraseña.</p>
+          <label data-i18n-label="nombre">Nombre
+            <input id="regNombre" type="text" autocomplete="given-name" />
+          </label>
+          <label data-i18n-label="apellido">Apellido
+            <input id="regApellido" type="text" autocomplete="family-name" />
+          </label>
+          <label data-i18n-label="cedula">Cédula
+            <input id="regCedula" type="text" autocomplete="off" />
+          </label>
+          <label data-i18n-label="correo">Correo electrónico
+            <input id="regCorreo" type="email" autocomplete="email" />
+          </label>
+          <button id="regNextBtn" class="btn primary" type="button" data-i18n="next">Continuar</button>
+        </div>
+
+        <div id="regStep2" class="auth-form hidden">
+          <h2 class="step-title" data-i18n="step2_title">Crear contraseña</h2>
+          <p class="hint" data-i18n="step2_hint">La contraseña debe tener mínimo 5 letras y un número o signo.</p>
+          <label data-i18n-label="password">Contraseña
+            <span class="pwd-wrap">
+              <input id="regPassword" type="password" autocomplete="new-password" data-confirm="regPassword2" />
+              <button class="pwd-toggle" type="button" data-target="regPassword" aria-label="Ver contraseña">👁</button>
+            </span>
+          </label>
+          <label data-i18n-label="password">Confirmar contraseña
+            <span class="pwd-wrap">
+              <input id="regPassword2" type="password" autocomplete="new-password" />
+              <button class="pwd-toggle" type="button" data-target="regPassword2" aria-label="Ver contraseña">👁</button>
+            </span>
+          </label>
+          <div class="step-nav">
+            <button id="regBackBtn" class="btn ghost" type="button" data-i18n="back">Atrás</button>
+            <button class="btn primary" type="submit" data-i18n="create_btn">Crear cuenta</button>
+          </div>
+        </div>
+      </form>
+
+      <form id="loginForm" class="auth-form hidden" novalidate>
+        <label data-i18n-label="correo">Correo electrónico
+          <input id="logCorreo" type="email" autocomplete="email" />
+        </label>
+        <label data-i18n-label="password">Contraseña
+          <span class="pwd-wrap">
+            <input id="logPassword" type="password" autocomplete="current-password" />
+            <button class="pwd-toggle" type="button" data-target="logPassword" aria-label="Ver contraseña">👁</button>
+          </span>
+        </label>
+        <button class="btn primary" type="submit" data-i18n="login_btn">Iniciar sesión</button>
+      </form>
+    </section>
+
+    <section id="appPanel" class="panel hidden">
+      <div class="userbar">
+        <span id="userGreeting"></span>
+        <button id="logoutBtn" class="btn ghost" type="button" data-i18n="cerrar">Cerrar sesión</button>
+      </div>
+
+      <button id="morbilidadBtn" class="btn feature" type="button">
+        <span class="feature-icon">📋</span> <span data-i18n="morb">Carga de morbilidad</span>
+      </button>
+
+      <section id="morbilidadPanel" class="hidden">
+        <h2 data-i18n="morb_title">Registro de morbilidad</h2>
+        <form id="morbilidadForm" class="morbilidad-form" novalidate>
+          <label class="full" data-i18n-label="f_fecha">Fecha <input id="mFecha" type="date" /></label>
+          <label data-i18n-label="f_nombre">Nombre y apellido <input id="mNombre" type="text" /></label>
+          <label data-i18n-label="f_edad">Edad <input id="mEdad" type="text" /></label>
+          <label data-i18n-label="f_sexo">Sexo
+            <select id="mSexo">
+              <option value="Masculino" data-i18n="sexo_masculino">Masculino</option>
+              <option value="Femenino" data-i18n="sexo_femenino">Femenino</option>
+            </select>
+          </label>
+          <label data-i18n-label="f_cedula">Cédula <input id="mCedula" type="text" /></label>
+          <label data-i18n-label="f_direccion">Dirección <input id="mDireccion" type="text" /></label>
+          <label data-i18n-label="f_diagnostico">Diagnóstico <input id="mDiagnostico" type="text" /></label>
+          <label data-i18n-label="f_tratamiento">Tratamiento <input id="mTratamiento" type="text" /></label>
+          <div class="full form-actions">
+            <button class="btn secondary" type="button" id="addPersonBtn" data-i18n="add_persona">＋ Agregar persona</button>
+          </div>
+          <div id="pendingList" class="full pending-list"></div>
+          <button class="btn primary" type="submit" data-i18n="save_casos">Guardar todos los casos</button>
+        </form>
+        <div id="morbilidadList" class="morbilidad-list"></div>
+      </section>
+    </section>
+
+    <section id="adminPanel" class="panel hidden">
+      <h2 data-i18n="admin.title">Administración</h2>
+
+      <div class="admin-actions">
+        <button class="btn secondary" type="button" id="adminVer" data-i18n="admin.ver">Ver perfiles</button>
+        <button class="btn secondary" type="button" id="adminCrear" data-i18n="admin.crear">Crear nuevo perfil</button>
+      </div>
+
+      <form id="adminCrearForm" class="admin-form hidden" novalidate>
+        <h3 data-i18n="admin.crear_form">Crear perfil</h3>
+        <label data-i18n-label="admin.nombre">Nombre <input id="admNombre" type="text" /></label>
+        <label data-i18n-label="admin.apellido">Apellido <input id="admApellido" type="text" /></label>
+        <label data-i18n-label="admin.cedula">Cédula <input id="admCedula" type="text" /></label>
+        <label data-i18n-label="admin.correo">Correo <input id="admCorreo" type="email" /></label>
+        <label data-i18n-label="admin.password">Contraseña <input id="admPassword" type="password" /></label>
+        <button class="btn primary" type="submit" data-i18n="admin.crear_btn">Crear perfil</button>
+      </form>
+
+      <form id="adminBanForm" class="admin-form hidden" novalidate>
+        <h3 data-i18n="admin.ban_form">Banear correo</h3>
+        <label data-i18n-label="admin.correo">Correo <input id="banCorreo" type="email" /></label>
+        <button class="btn primary red" type="submit" data-i18n="admin.ban_btn">Banear</button>
+      </form>
+
+      <div id="adminListArea">
+        <h3 data-i18n="admin.listar">Perfiles creados</h3>
+        <div id="adminList" class="admin-list"></div>
+        <h3 data-i18n="admin.baneados">Correos baneados</h3>
+        <div id="baneadosList" class="admin-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="msgPanel" class="msg hidden"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
